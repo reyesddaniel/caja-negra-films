@@ -1,0 +1,2 @@
+Copia aquí las fotografías y portadas de video que quieras usar en el portafolio.
+Después referencia cada archivo desde projects.js, por ejemplo: image: "assets/mi-foto.jpg".

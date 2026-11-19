@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080909">
+  <meta name="description" content="Caja Negra Films — Productora audiovisual. Cine, fotografía, video y contenido aéreo con dron.">
+  <title>Caja Negra Films — Productora Audiovisual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Caja Negra Films, inicio"><span class="brand-mark">CN<span>·</span></span><span class="brand-name">CAJA NEGRA <small>FILMS</small></span></a>
+    <nav class="desktop-nav" aria-label="Navegación principal"><a href="#trabajo">Portafolio</a><a href="#aerea">Producción aérea</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a></nav>
+    <a class="top-cta" href="#contacto">Hablemos de tu proyecto <span>↗</span></a>
+    <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+  </header>
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-image"></div><div class="hero-overlay"></div>
+      <div class="hero-meta"><span>PRODUCTORA AUDIOVISUAL INDEPENDIENTE</span><span>COLOMBIA · 2026</span></div>
+      <div class="hero-content"><p class="eyebrow">IMAGEN · MOVIMIENTO · NARRATIVA</p><h1>Hay historias<br>que merecen<br><em>otra mirada.</em></h1><div class="hero-foot"><p>Somos Caja Negra Films.<br>Convertimos ideas, lugares y momentos en experiencias visuales.</p><a class="round-arrow" href="#trabajo" aria-label="Explorar portafolio">↓</a></div></div>
+      <div class="hero-caption"><span>01</span><i></i><span>CAJA NEGRA FILMS</span></div>
+    </section>
+
+    <section class="intro section-wrap"><p class="eyebrow">UNA PRODUCTORA, MUCHAS FORMAS DE CONTAR</p><div class="intro-grid"><h2>Miramos distinto.<br><em>Contamos mejor.</em></h2><p>Desarrollamos piezas audiovisuales y fotográficas para marcas, proyectos, espacios y personas. Desde una producción comercial hasta una historia breve capturada desde el aire, cuidamos cada imagen para que tenga intención.</p></div></section>
+
+    <section class="work section-wrap" id="trabajo">
+      <div class="section-heading"><div><p class="eyebrow">01 / TRABAJO SELECCIONADO</p><h2>El portafolio <em>visual.</em></h2></div><p class="muted">Fotografía y video. Distintos formatos, una misma mirada.</p></div>
+      <div class="filters" role="group" aria-label="Filtrar proyectos"><button class="filter active" data-filter="all">Todo <span id="count-all">00</span></button><button class="filter" data-filter="video">Video <span id="count-video">00</span></button><button class="filter" data-filter="photo">Fotografía <span id="count-photo">00</span></button><button class="filter" data-filter="drone">Aéreo <span id="count-drone">00</span></button></div>
+      <div class="gallery" id="gallery" aria-live="polite"></div>
+      <p class="gallery-note">La selección se actualiza desde <strong>projects.js</strong>. Agrega tus archivos y enlaces sin tocar el diseño.</p>
+    </section>
+
+    <section class="drone" id="aerea">
+      <div class="drone-image"></div><div class="drone-shade"></div>
+      <div class="drone-content"><p class="eyebrow">02 / CAJA NEGRA AÉREA</p><p class="drone-kicker">UNA NUEVA PERSPECTIVA</p><h2>Tu mundo,<br>desde <em>otra altura.</em></h2><p class="drone-desc">Creamos contenido aéreo con dron para mostrar espacios, destinos y experiencias desde perspectivas que conectan e inspiran.</p>
+        <div class="drone-services">
+          <div><span>01</span><strong>Inmobiliario</strong><small>Casas, fincas, proyectos y propiedades.</small></div>
+          <div><span>02</span><strong>Turismo & viajes</strong><small>Hoteles, destinos, paisajes y experiencias.</small></div>
+          <div><span>03</span><strong>Rutas & aventura</strong><small>Carreteras, recorridos y naturaleza.</small></div>
+          <div><span>04</span><strong>Marcas & negocios</strong><small>Videos promocionales y contenido comercial.</small></div>
+        </div>
+        <a class="drone-cta" href="#contacto">Quiero un video aéreo <span>↗</span></a>
+      </div>
+      <div class="drone-side-label">AERIAL FILM & PHOTOGRAPHY · COLOMBIA</div>
+    </section>
+
+    <section class="statement"><div class="statement-bg"></div><p class="eyebrow">03 / NUESTRA FILOSOFÍA</p><h2>No grabamos<br>por grabar.<br><em>Construimos imágenes.</em></h2><span class="statement-note">CADA PLANO TIENE UN PROPÓSITO. CADA HISTORIA, UNA IDENTIDAD.</span></section>
+
+    <section class="about section-wrap" id="nosotros"><div class="about-image"><span>BEHIND THE LENS · CAJA NEGRA FILMS</span></div><div class="about-copy"><p class="eyebrow">04 / DETRÁS DE CAJA NEGRA</p><h2>Una mirada<br><em>en movimiento.</em></h2><p>Caja Negra Films es una productora audiovisual enfocada en crear contenido visual con carácter. Unimos fotografía, video, dirección y producción para contar historias de marcas, personas, espacios y experiencias.</p><p class="muted">Dirigida por Daniel Reyes · Colombia</p><a class="text-link" href="#contacto">Conoce lo que podemos crear <span>↗</span></a></div></section>
+
+    <section class="contact section-wrap" id="contacto"><p class="eyebrow">05 / HAGAMOS ALGO JUNTOS</p><div class="contact-row"><h2>¿Tienes una idea?<br><em>La llevamos a imagen.</em></h2><a class="contact-button" id="contact-link" href="mailto:hola@cajanegrafilms.com">Hablemos <span>↗</span></a></div><div class="contact-bottom"><span>COLOMBIA · DISPONIBLES PARA VIAJAR</span><div><a id="instagram-link" href="https://instagram.com/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a><a id="youtube-link" href="https://youtube.com/" target="_blank" rel="noreferrer">YOUTUBE ↗</a><a id="email-link" href="mailto:hola@cajanegrafilms.com">EMAIL ↗</a></div><span>© 2026 · CAJA NEGRA FILMS</span></div></section>
+  </main>
+  <footer><a class="brand" href="#inicio"><span class="brand-mark">CN<span>·</span></span><span class="brand-name">CAJA NEGRA <small>FILMS</small></span></a><span>Historias dentro. Imágenes fuera.</span><a href="#inicio">VOLVER ARRIBA ↑</a></footer>
+
+  <dialog class="project-dialog" id="projectDialog"><button class="dialog-close" aria-label="Cerrar">×</button><p class="eyebrow" id="dialogMeta"></p><h2 id="dialogTitle"></h2><div class="dialog-media" id="dialogMedia"></div><p class="dialog-description" id="dialogDescription"></p></dialog>
+  <script src="projects.js"></script><script src="script.js"></script>
+</body></html>
