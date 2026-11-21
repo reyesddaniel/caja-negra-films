@@ -88,7 +88,12 @@
       const arrow = document.createElement('span'); arrow.className = 'card-arrow'; arrow.textContent = '↗';
       info.append(title, meta); overlay.append(top, info, arrow); card.append(image, overlay);
       if (project.type === 'video') { const play = document.createElement('span'); play.className = 'play-icon'; play.textContent = '▶'; card.append(play); }
-      card.addEventListener('click', () => openProject(project));
+            card.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+
+        openProject(project);
+      });
       gallery.append(card);
     });
   }
@@ -120,3 +125,50 @@
 
   updateCounts(); render();
 })();
+
+
+/* =========================================
+   MASONRY AUTOMÁTICO
+   Ajusta la altura de cada proyecto
+========================================= */
+
+function ajustarGaleria() {
+
+  const gallery = document.querySelector(".gallery");
+
+  if (!gallery) return;
+
+  const cards = gallery.querySelectorAll(".project-card");
+
+  const styles = getComputedStyle(gallery);
+  const rowGap = parseFloat(styles.rowGap) || 0;
+  const rowHeight = 1;
+
+  cards.forEach(card => {
+
+    const width = card.getBoundingClientRect().width;
+
+    if (!width) return;
+
+    let ratio = 16 / 9;
+
+    if (card.classList.contains("portrait")) {
+      ratio = 9 / 16;
+    }
+
+    if (card.classList.contains("square")) {
+      ratio = 1;
+    }
+
+    const height = width / ratio;
+
+    const rowSpan = Math.ceil(
+      (height + rowGap) / (rowHeight + rowGap)
+    );
+
+    card.style.height = `${height}px`;
+    card.style.gridRowEnd = `span ${rowSpan}`;
+
+  });
+
+}

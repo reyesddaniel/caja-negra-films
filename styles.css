@@ -327,112 +327,78 @@ h2 em {
   font-size: 11px;
 }
 
+
+
 /* =========================================
-   PORTAFOLIO Y GALERÍA
+   GALERÍA AUDIOVISUAL - CAJA NEGRA FILMS
 ========================================= */
-
-.work {
-  padding-bottom: 140px;
-}
-
-.section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  margin-bottom: 38px;
-  padding: 0 20px;
-}
-
-.section-heading .muted {
-  font-size: 13px;
-  color: var(--muted);
-  max-width: 230px;
-}
-
-.filters {
-  display: flex;
-  gap: 24px;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 28px;
-}
-
-.filter {
-  background: none;
-  border: 0;
-  color: #888;
-  padding: 0 0 13px;
-  cursor: pointer;
-  font-size: 14px;
-}
-
-.filter span {
-  font-size: 9px;
-  margin-left: 5px;
-  color: #666;
-}
-
-.filter.active {
-  color: white;
-  border-bottom: 1px solid var(--accent);
-}
-
-.filter.active span {
-  color: var(--accent);
-}
 
 .gallery {
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-auto-flow: dense;
-  gap: 13px;
+  align-items: start;
+  gap: 14px;
+  width: 100%;
 }
+
+/* TARJETAS GENERALES */
 
 .project-card {
   position: relative;
   display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
   padding: 0;
   border: 0;
   overflow: hidden;
   background: #151818;
   cursor: pointer;
   text-align: left;
-  min-height: 260px;
-  animation: rise 0.6s both;
-  animation-delay: var(--delay);
+  isolation: isolate;
 }
+
+/* VIDEOS Y FOTOS HORIZONTALES */
 
 .project-card.landscape {
-  grid-column: span 7;
-  aspect-ratio: 1.65;
+  grid-column: span 2;
+  aspect-ratio: 16 / 9;
 }
+
+/* VIDEOS Y FOTOS VERTICALES */
 
 .project-card.portrait {
-  grid-column: span 5;
-  aspect-ratio: 1.13;
+  grid-column: span 1;
+  aspect-ratio: 9 / 16;
 }
 
-.project-card:nth-child(4n+2).portrait {
-  grid-column: span 4;
-  aspect-ratio: 0.9;
+/* FORMATO CUADRADO OPCIONAL */
+
+.project-card.square {
+  grid-column: span 1;
+  aspect-ratio: 1 / 1;
 }
 
-.project-card:nth-child(4n+3).landscape {
-  grid-column: span 8;
-}
+/* IMÁGENES DE PORTADA */
 
 .project-card img {
-  width: 100%;
-  height: 100%;
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  transition: transform 0.7s, filter 0.5s;
+  object-position: center;
+  transition: transform .7s ease, filter .5s ease;
+  filter: brightness(.85) saturate(.85);
 }
 
 .project-card:hover img {
-  transform: scale(1.045);
-  filter: brightness(0.9) saturate(1);
+  transform: scale(1.04);
+  filter: brightness(.65) saturate(1);
 }
+
+/* CAPA OSCURA */
 
 .card-overlay {
   position: absolute;
@@ -443,51 +409,44 @@ h2 em {
   justify-content: space-between;
   background: linear-gradient(
     180deg,
-    rgba(0, 0, 0, 0.3),
+    rgba(0,0,0,.35) 0%,
     transparent 35%,
-    rgba(0, 0, 0, 0.65)
+    rgba(0,0,0,.75) 100%
   );
 }
 
+/* ETIQUETA SUPERIOR */
+
 .card-top {
-  font-size: 12px;
-  letter-spacing: 1.4px;
+  font-size: 14px;
+  letter-spacing: 1px;
   color: #eee;
 }
+
+/* INFORMACIÓN DEL PROYECTO */
 
 .card-info {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
+  padding-right: 20px;
 }
 
 .card-info strong {
-  color: #fff;
-  font-size: 20px;
+  font-size: 17px;
   font-weight: 500;
+  line-height: 1.35;
+  color: #fff;
 }
 
 .card-info small {
-  font-size: 12px;
+  font-size: 14px;
   letter-spacing: 1px;
-  color: #c2c2bd;
+  color: #d0d0ca;
   text-transform: uppercase;
 }
 
-.card-arrow {
-  position: absolute;
-  right: 20px;
-  bottom: 23px;
-  font-size: 19px;
-  opacity: 0;
-  transform: translate(-5px, 5px);
-  transition: 0.25s;
-}
-
-.project-card:hover .card-arrow {
-  opacity: 1;
-  transform: none;
-}
+/* ICONO DE REPRODUCCIÓN */
 
 .play-icon {
   position: absolute;
@@ -496,30 +455,188 @@ h2 em {
   transform: translate(-50%, -50%);
   width: 48px;
   height: 48px;
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255,255,255,.8);
+  color: #fff;
   border-radius: 50%;
   display: grid;
   place-items: center;
   padding-left: 3px;
-  font-size: 13px;
+  font-size: 14px;
   pointer-events: none;
 }
 
-.gallery-note {
-  margin-top: 24px;
+/* FLECHA */
+
+.card-arrow {
+  position: absolute;
+  right: 20px;
+  bottom: 23px;
+  font-size: 20px;
+  opacity: 0;
+  transform: translate(-5px, 5px);
+  transition: .25s;
+}
+
+.project-card:hover .card-arrow {
+  opacity: 1;
+  transform: none;
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 900px) {
+
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .project-card.landscape {
+    grid-column: span 2;
+  }
+
+  .project-card.portrait,
+  .project-card.square {
+    grid-column: span 1;
+  }
+
+}
+
+/* =========================================
+   CELULARES
+========================================= */
+
+@media (max-width: 500px) {
+
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .project-card.landscape {
+    grid-column: span 2;
+    aspect-ratio: 16 / 9;
+  }
+
+  .project-card.portrait {
+    grid-column: span 1;
+    aspect-ratio: 9 / 16;
+  }
+
+  .project-card.square {
+    grid-column: span 1;
+  }
+
+  .card-overlay {
+    padding: 12px;
+  }
+
+  .card-top {
+    font-size: 12px;
+  }
+
+  .card-info strong {
+    font-size: 14px;
+  }
+
+  .card-info small {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .play-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .card-arrow {
+    display: none;
+  }
+
+}
+
+/* =========================================
+   FILTROS DE GALERÍA
+========================================= */
+
+.filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255,255,255,.14);
+  margin-bottom: 28px;
+  padding-bottom: 0;
+}
+
+.filter {
+  position: relative;
+  background: transparent;
+  border: none;
+  color: #929592;
+  padding: 12px 3px;
+  cursor: pointer;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  transition: color .3s ease;
+}
+
+.filter:hover {
+  color: #f1f0eb;
+}
+
+.filter span {
+  font-size: 14px;
   color: #777;
-  font-size: 10px;
+  margin-left: 5px;
 }
 
-.gallery-note strong {
-  color: #bbb;
+.filter.active {
+  color: #f1f0eb;
 }
 
-.empty-state {
-  grid-column: 1 / -1;
-  color: #aaa;
-  padding: 50px 0;
+.filter.active::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #d5a34b;
 }
+
+.filter.active span {
+  color: #d5a34b;
+}
+
+/* CELULARES */
+
+@media (max-width: 500px) {
+  .filters {
+    gap: 18px;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    scrollbar-width: none;
+    white-space: nowrap;
+  }
+
+  .filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter {
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .filter span {
+    font-size: 13px;
+  }
+}
+
 
 /* =========================================
    CAJA NEGRA AÉREA / SERVICIOS DRON
@@ -532,6 +649,7 @@ h2 em {
   display: flex;
   align-items: center;
   background: #131b1b;
+  margin-top: 30px;
 }
 
 .drone-image {
@@ -560,6 +678,11 @@ h2 em {
   width: min(750px, 70%);
   margin-left: 13%;
   padding: 105px 0;
+
+}
+
+.drone-content p{
+    font-size: 18px;
 }
 
 .drone-kicker {
@@ -610,15 +733,12 @@ h2 em {
 }
 
 .drone-services strong {
-  font-size: 13px;
-  font-weight: 500;
+  font-size: 18px;
 }
 
 .drone-services small {
-  font-size: 10px;
+  font-size: 14px;
   color: #aaa;
-  margin-top: 5px;
-  line-height: 1.6;
 }
 
 .drone-cta {
@@ -628,7 +748,7 @@ h2 em {
   border-bottom: 1px solid var(--accent);
   padding: 12px 0;
   margin-top: 45px;
-  font-size: 11px;
+  font-size: 18px;
 }
 
 .drone-cta span {
@@ -684,7 +804,7 @@ h2 em {
 }
 
 .statement-note {
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 2px;
   color: #999;
 }
@@ -722,14 +842,14 @@ h2 em {
 }
 
 .about-copy > p:not(.eyebrow) {
-  font-size: 12px;
-  line-height: 2;
+  font-size: 18px;
+  line-height: 1.5;
   color: #aaa;
   margin-bottom: 22px;
 }
 
 .about-copy .muted {
-  font-size: 10px !important;
+  font-size: 15px !important;
   color: #777 !important;
 }
 
@@ -738,7 +858,7 @@ h2 em {
   margin-top: 20px;
   border-bottom: 1px solid #777;
   padding-bottom: 9px;
-  font-size: 11px;
+  font-size: 18px;
 }
 
 .text-link span {
@@ -770,7 +890,7 @@ h2 em {
 .contact-button {
   padding: 15px 22px;
   border: 1px solid rgba(255, 255, 255, 0.5);
-  font-size: 11px;
+  font-size: 18px;
 }
 
 .contact-button span {
@@ -784,7 +904,7 @@ h2 em {
   justify-content: space-between;
   border-top: 1px solid var(--line);
   padding-top: 22px;
-  font-size: 8px;
+  font-size: 15px;
   letter-spacing: 1.2px;
   color: #888;
 }
@@ -805,7 +925,7 @@ footer {
   justify-content: space-between;
   align-items: center;
   color: #888;
-  font-size: 9px;
+  font-size: 13px;
 }
 
 footer > a:last-child {
@@ -816,18 +936,27 @@ footer > a:last-child {
    VENTANA DE PROYECTOS / REPRODUCTOR
 ========================================= */
 
+/* VENTANA MODAL DE PROYECTOS */
+
 .project-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+
   width: min(1000px, 92vw);
   max-height: 90vh;
+  overflow-y: auto;
+
   background: #101212;
   color: var(--text);
   border: 1px solid #444;
   padding: 35px;
-  position: relative;
+
+  z-index: 9999;
 }
 
 .project-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.88);
+  background: rgba(0, 0, 0, .88);
   backdrop-filter: blur(8px);
 }
 
@@ -1125,5 +1254,224 @@ footer > a:last-child {
   }
   .card-info strong {
     font-size: 12px;
+  }
+}
+
+
+.cotiza-galeria{
+  font-size: 20px;
+}
+
+/*seccion de servicios*/
+
+/* =========================================
+   SERVICIOS - CAJA NEGRA FILMS
+   Tipografía optimizada: 14px - 18px
+========================================= */
+
+.services-section {
+  background: #080909;
+  padding: 110px 7%;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.services-container {
+  max-width: 1320px;
+  margin: auto;
+}
+
+/* ENCABEZADO */
+
+.services-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 55px;
+  gap: 30px;
+}
+
+.services-label {
+  color: #d5a34b;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.services-header h2 {
+  color: #f1f0eb;
+  font-size: clamp(40px, 5vw, 65px);
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -2px;
+  margin: 18px 0 0;
+}
+
+.services-header h2 em {
+  font-family: 'Playfair Display', Georgia, serif;
+  color: #a5a59e;
+  font-weight: 400;
+}
+
+.services-intro {
+  max-width: 400px;
+  color: #b0b2ad;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* TARJETAS */
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.service-card {
+  min-height: 310px;
+  position: relative;
+  padding: 28px 23px;
+  border: 1px solid rgba(255,255,255,.13);
+  background: #101212;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  transition: border-color .35s, background .35s,
+              transform .35s;
+}
+
+.service-card:hover {
+  border-color: #d5a34b;
+  background: #151817;
+  transform: translateY(-5px);
+}
+
+/* NUMERACIÓN */
+
+.service-number {
+  color: #d5a34b;
+  font-size: 14px;
+  letter-spacing: 1.5px;
+}
+
+/* ICONOS */
+
+.service-icon {
+  font-size: 30px;
+  color: #aaa;
+  margin-top: 35px;
+  transition: color .3s, transform .3s;
+}
+
+.service-card:hover .service-icon {
+  color: #d5a34b;
+  transform: scale(1.1);
+}
+
+/* TÍTULOS Y DESCRIPCIONES */
+
+.service-card h3 {
+  color: #f1f0eb;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.4;
+  margin: 20px 0 12px;
+}
+
+.service-card p {
+  color: #b0b2ad;
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* FLECHA */
+
+.service-arrow {
+  position: absolute;
+  right: 23px;
+  bottom: 25px;
+  color: #d5a34b;
+  font-size: 22px;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: .3s;
+}
+
+.service-card:hover .service-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* PIE DE SECCIÓN */
+
+.services-bottom {
+  margin-top: 35px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(255,255,255,.12);
+  padding-top: 22px;
+}
+
+.services-bottom p {
+  font-size: 14px;
+  color: #929592;
+  letter-spacing: 1px;
+}
+
+.services-bottom a {
+  color: #d5a34b;
+  font-size: 15px;
+  border-bottom: 1px solid #d5a34b;
+  padding-bottom: 7px;
+}
+
+/* TABLETS */
+
+@media (max-width: 900px) {
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .services-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* CELULARES */
+
+@media (max-width: 500px) {
+  .services-section {
+    padding: 80px 6%;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card {
+    min-height: 250px;
+    padding: 25px;
+  }
+
+  .services-intro {
+    font-size: 15px;
+  }
+
+  .service-card h3 {
+    font-size: 18px;
+  }
+
+  .service-card p {
+    font-size: 15px;
+  }
+
+  .services-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
   }
 }
