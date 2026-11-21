@@ -10,43 +10,11 @@
 
 const SITE_CONFIG = {
   email: "direccioncajanegra@hotmail.com", // Reemplaza por tu correo real
-  instagram: "https://instagram.com/reyesddaniel", // Pega el enlace de Instagram de la productora
+  instagram: "https://instagram.com/by.danielr", // Pega el enlace de Instagram de la productora
   youtubeChannel: "https://youtube.com/" // Pega el canal de YouTube
 };
 
 const PROJECTS = [
-  {
-    title: "Cubrimiento de Entrega a Vehiculo",
-    type: "photo",
-    image: "assets/horizontal-golden.jpg",
-    layout: "landscape",
-    category: "Cubrimiento",
-    year: "2026",
-  },
-  {
-    title: "Cubrimiento de Entrega a Vehiculo",
-    type: "photo",
-    image: "assets/horizontal-golden2.jpg",
-    layout: "landscape",
-    category: "Cubrimiento",
-    year: "2026",
-  },
-  {
-    title: "Cubrimiento de Entrega a Vehiculo",
-    type: "photo",
-    image: "assets/horizontal-golden3.jpg",
-    layout: "landscape",
-    category: "Cubrimiento",
-    year: "2026",
-  },
-  {
-    title: "Cubrimiento de Entrega a Vehiculo",
-    type: "photo",
-    image: "assets/vertical-golden.jpg",
-    layout: "landscape",
-    category: "Cubrimiento",
-    year: "2026",
-  },
   {
     title: "Video Corporativo 80 Años - Asocebú",
     type: "video",
