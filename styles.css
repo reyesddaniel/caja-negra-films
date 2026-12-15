@@ -825,7 +825,7 @@ h2 em {
 .about-image {
   min-height: 590px;
   position: relative;
-  background: url('https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=1100&q=85') center / cover;
+  background: url('assets/pov-dji.jpeg') center / cover;
 }
 
 .about-image span {
@@ -1474,4 +1474,26 @@ footer > a:last-child {
     flex-direction: column;
     gap: 15px;
   }
+}
+
+
+/*nuevo form de contacto*/
+
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px}
+form{display:grid;gap:16px}
+label{font-size:.82rem;color:var(--muted);display:grid;gap:6px}
+input,select,textarea{background:var(--bg2);border:1px solid var(--line);color:var(--text);padding:13px 14px;font:inherit;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.direct{margin-top:34px;display:grid;gap:8px;color:var(--muted)}
+.direct a{color:var(--text);border-bottom:1px solid var(--line);width:max-content}
+footer.site{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.85rem}
+footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.wa{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4);transition:.3s}
+.wa:hover{transform:scale(1.08)}
+.wa svg{width:30px;height:30px;fill:#fff}
+.boton-wsp{
+  background-color: #fc0;
+  border: none;
+  padding: 10px 20px;
 }

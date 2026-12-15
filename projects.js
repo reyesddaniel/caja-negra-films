@@ -95,5 +95,23 @@ const PROJECTS = [
     layout: "landscape",
     category: "Aéreo",
     year: "2026",
-  }
+  },
+  {
+    title: "Video Promocional Inmobiliario",
+    type: "video",
+    image: "assets/portadas/apto-villeta.png",
+    youtube: "https://youtu.be/hDG0qANUiK4", 
+    layout: "landscape",
+    category: "Inmobiliario",
+    year: "2026",
+  },
+  {
+    title: "Reel para Marca Personal - Director Posventa",
+    type: "video",
+    image: "assets/portadas/marca-personal.png",
+    youtube: "https://youtube.com/shorts/GW3-aDicRXg?feature=share", 
+    layout: "portrait",
+    category: "Reel para Redes Sociales",
+    year: "2026",
+  },
 ];
